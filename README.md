@@ -192,17 +192,37 @@ These are known weaknesses of the current version.
 
 ## Testing
 
-The test suite covers:
+### `tests/test_crypto.py`
 
-- Round-trip encryption/decryption (`test_successful_encryption_and_decryption_aes`)
-- Magic bytes presence (`test_output_starts_with_magic_bytes_aes`)
-- Encryption randomization – same input, different ciphertext
-  (`test_encryption_is_randomized_aes`)
-- Tamper detection – modified ciphertext raises `ValueError`
-  (`test_tampered_data_raises_error_aes`)
-- Wrong password raises `ValueError` (`test_bad_password_raises_error_aes`)
-- File manager: read/write, nested directory creation, missing file
-- CLI: output path resolution, full encrypt/decrypt flows, missing input file
+- `test_successful_encryption_and_decryption_aes` – round-trip: encrypting
+  then decrypting returns the original data
+- `test_output_starts_with_magic_bytes_aes` – the ciphertext starts with
+  the `FILEVAULT\x00` magic header
+- `test_encryption_is_randomized_aes` – encrypting the same data twice
+  produces different ciphertexts
+- `test_tampered_data_raises_error_aes` – modifying one byte of the
+  ciphertext causes `decrypt()` to raise `ValueError`
+- `test_bad_password_raises_error_aes` – wrong password raises `ValueError`
+
+### `tests/test_file_manager.py`
+
+- `test_successful_write_and_read` – writing bytes and reading them back
+  returns the same data
+- `test_successful_folder_creation` – writing to a nested path creates
+  parent directories
+- `test_nonexisting_file` – reading a missing file raises `FileNotFoundError`
+
+### `tests/test_main.py`
+
+- `test_successful_get_output_path` – parametrized: default `.enc`/`.dec`
+  extensions and custom `-o` paths
+- `test_main_encrypt_success` – full CLI encrypt flow, output starts with
+  magic bytes
+- `test_main_decrypt_success` – full CLI decrypt flow, output equals
+  original plaintext
+- `test_main_non_existing_file` – missing input file returns exit code 1
+- `test_main_input_path_equals_output_path` – refuses to overwrite the
+  input file in place, returns exit code 1
 
 Run the tests with:
 

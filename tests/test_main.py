@@ -95,5 +95,27 @@ def test_main_non_existing_file(tmp_path, mocker):
     expected_output = tmp_path / "non_existing_file"
 
     assert not expected_output.exists()
+    
 
+def test_main_input_path_equals_output_path(tmp_path, mocker):
 
+    args = argparse.Namespace(
+        command="encrypt",
+        file=str(tmp_path / "text.txt"),
+        password="Password1234",
+        output=str(tmp_path / "text.txt")
+    )
+
+    mocker.patch("filevault.main.parse_args", return_value=args)
+
+    mocker.patch("filevault.main.setup_logger")
+
+    input_file = tmp_path / "text.txt"
+    input_file.write_bytes(b"Lorem ipsum dolor sit amet, consectetur adipiscing elit.")
+
+    result = main()
+    
+    assert result == 1
+
+    assert input_file.read_bytes() == b"Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+    

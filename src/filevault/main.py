@@ -2,11 +2,10 @@ from filevault.crypto.aes import AESGCM
 from filevault.file_manager import read_file, write_file
 from filevault.cli import parse_args
 from pathlib import Path
-import os
 import logging
 
 
-def main() -> None:
+def main() -> int:
     """
     main
     """
@@ -21,13 +20,13 @@ def main() -> None:
         return 1
     
     output_path = get_output_path(args, input_file)
+
+    if output_path.resolve() == input_file.resolve():
+        logging.error(f"Refusing to overwrite the input file in place. Use a different output path than {output_path}")
+        return 1
+    
     if output_path.exists():
         logging.warning(f"Output file already exists and will be overwritten: {output_path}")
-    
-    if output_path.resolve() == input_file.resolve():
-        logging.warning(
-            "Output file cannot be the same as input file, overwriting original"
-        )
 
     if args.command == "encrypt":
         try:
@@ -36,7 +35,7 @@ def main() -> None:
             encrypted = aes.encrypt(data, args.password)
             write_file(output_path, encrypted)
             logging.info("Encryption completed successfully")
-        except Exception as e:
+        except Exception:
             logging.exception("Encryption failed")
             return 1
 
@@ -52,7 +51,7 @@ def main() -> None:
 
             logging.info("Decryption completed successfully")
             
-        except ValueError as e:
+        except ValueError:
             logging.exception("Decryption failed")
             return 1 
     
