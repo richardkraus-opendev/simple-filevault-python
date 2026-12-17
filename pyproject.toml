@@ -16,3 +16,6 @@ where = ["src"]
 
 [project.scripts]
 filevault = "filevault.main:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

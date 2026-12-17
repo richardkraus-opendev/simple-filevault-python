@@ -257,7 +257,8 @@ practice Python, not to outsource the implementation.
   this should be documented as a known limitation, which it now is.
 - **Missing pieces** – AI suggested things that were missing from the
   first iteration, such as tamper detection test cases, a `SECURITY.md`
-  file, and the idea of a magic-bytes header.
+  file, and the idea of a magic-bytes header. All of these have since
+  been implemented.
 - **Documentation** – AI helped structure this README and suggested
   which sections a security-focused project should have (threat model,
   known limitations, design decisions). The content was then written and
